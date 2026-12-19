@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 3: Email Check</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
+    h1 { font-size: 1.4rem; }
+    button { font-size: 1.2rem; padding: 6px 16px; cursor: pointer; }
+    input { font-size: 1rem; padding: 8px; width: 100%; box-sizing: border-box; }
+  </style>
+  <style>
+    #message { margin-top: 8px; font-weight: bold; min-height: 1.4em; }
+    .ok { color: #1a7f37; }
+    .bad { color: #c0392b; }
+    input.ok-border { border: 2px solid #1a7f37; }
+    input.bad-border { border: 2px solid #c0392b; }
+  </style>
+</head>
+<body>
+  <h1>Drill 3: Email Check</h1>
+
+  <label for="email">Email address</label>
+  <input type="text" id="email" placeholder="name@example.com" autocomplete="off">
+  <p id="message" aria-live="polite"></p>
+
+  <script src="email.js"></script>
+</body>
+</html>

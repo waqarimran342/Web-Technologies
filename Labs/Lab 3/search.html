@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 3: Live Search</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
+    h1 { font-size: 1.4rem; }
+    button { font-size: 1.2rem; padding: 6px 16px; cursor: pointer; }
+    input { font-size: 1rem; padding: 8px; width: 100%; box-sizing: border-box; }
+  </style>
+  <style>
+    ul { padding-left: 20px; }
+    li { padding: 4px 0; }
+    #none { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>Drill 2: Live Search</h1>
+
+  <label for="search">Search products</label>
+  <input type="search" id="search" placeholder="Type a product name...">
+
+  <ul id="list"></ul>
+  <p id="none" hidden>No products found</p>
+
+  <script src="search.js"></script>
+</body>
+</html>
