@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 4: Products from the API</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
+    li { padding: 6px 0; }
+    #status { color: #555; }
+    #status.error { color: #c0392b; }
+  </style>
+</head>
+<body>
+  <h1>Products</h1>
+  <p id="status">Loading...</p>
+  <ul id="list"></ul>
+
+  <script>
+    const status = document.getElementById("status");
+    const list = document.getElementById("list");
+
+    // ask the server for the products, then draw them
+    fetch("/api/products")
+      .then(function (response) {
+        if (!response.ok) throw new Error("Server answered " + response.status);
+        return response.json();                    // turn the JSON text into an array
+      })
+      .then(function (products) {
+        status.hidden = true;
+        list.innerHTML = products.map(function (p) {
+          return "<li>" + p.name + " - Rs. " + p.price.toLocaleString("en-US") + "</li>";
+        }).join("");
+      })
+      .catch(function (error) {
+        status.textContent = "Could not load products. " + error.message;
+        status.className = "error";
+      });
+  </script>
+</body>
+</html>
