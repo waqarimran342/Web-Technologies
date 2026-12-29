@@ -1,0 +1,66 @@
+<%- include("partials/header") %>
+
+  <main class="container py-5">
+    <h1 class="h2 mb-4">Your Cart</h1>
+
+    <% if (items.length === 0) { %>
+
+      <p class="lead">Your cart is empty</p>
+      <a href="/#products" class="btn btn-dark">Back to Shop</a>
+
+    <% } else { %>
+
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th scope="col">Image</th>
+              <th scope="col">Product</th>
+              <th scope="col">Price</th>
+              <th scope="col">Quantity</th>
+              <th scope="col">Line Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% items.forEach(function (item) { %>
+            <tr>
+              <td><img src="<%= item.product.image %>" class="cart-img" alt="<%= item.product.name %>"></td>
+              <td><a href="/products/<%= item.product.id %>" class="text-dark"><%= item.product.name %></a></td>
+              <td><%= formatPrice(item.product.price) %></td>
+              <td><%= item.qty %></td>
+              <td class="fw-bold"><%= formatPrice(item.lineTotal) %></td>
+            </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="row justify-content-end">
+        <div class="col-12 col-md-6 col-lg-4">
+          <table class="table">
+            <tbody>
+              <tr>
+                <th scope="row">Subtotal</th>
+                <td class="text-end"><%= formatPrice(subtotal) %></td>
+              </tr>
+              <tr>
+                <th scope="row">Shipping</th>
+                <td class="text-end"><%= shipping === 0 ? "Free" : formatPrice(shipping) %></td>
+              </tr>
+              <tr class="fs-5">
+                <th scope="row">Grand Total</th>
+                <td class="text-end fw-bold"><%= formatPrice(grandTotal) %></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <% if (amountToFree > 0) { %>
+            <p class="free-shipping-note text-center py-2">Add <%= formatPrice(amountToFree) %> more for free shipping</p>
+          <% } %>
+        </div>
+      </div>
+
+    <% } %>
+  </main>
+
+<%- include("partials/footer") %>

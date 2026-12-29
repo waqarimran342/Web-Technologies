@@ -13,7 +13,7 @@
 <body>
 
   <div class="announcement text-center py-2">
-    Free delivery on orders above Rs. 5,000
+    Free delivery on orders of <%= formatPrice(freeShippingFrom) %> or more
   </div>
 
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
@@ -21,7 +21,7 @@
 
       <a class="navbar-brand fw-bold" href="/">Scents n Stories</a>
 
-      <a href="#" class="cart-link text-white text-decoration-none ms-auto me-3 d-lg-none">
+      <a href="/cart" class="cart-link text-white text-decoration-none ms-auto me-3 d-lg-none">
         &#128722; <span class="badge bg-light text-dark">0</span>
       </a>
 
@@ -47,7 +47,7 @@
           <button class="btn btn-outline-light" type="submit">Search</button>
         </form>
 
-        <a href="#" class="cart-link text-white text-decoration-none d-none d-lg-inline">
+        <a href="/cart" class="cart-link text-white text-decoration-none d-none d-lg-inline">
           &#128722; <span class="badge bg-light text-dark">0</span>
         </a>
       </div>

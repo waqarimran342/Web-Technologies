@@ -57,6 +57,19 @@ body {
   color: #c9a35c;
 }
 
+/* Cart page */
+.cart-img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.free-shipping-note {
+  border: 1px solid #c9a35c;   /* same gold as the announcement bar */
+  border-radius: 6px;
+}
+
 /* Error pages: the big 404 or 500 number, in my gold accent colour */
 .error-code {
   color: #c9a35c;

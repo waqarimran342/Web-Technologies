@@ -8,6 +8,7 @@ const flash = require("connect-flash");
 
 const connectDB = require("./config/db");
 const formatPrice = require("./utils/formatPrice");
+const { T } = require("./config/personal");
 const { notFound, errorHandler } = require("./middleware/errors");
 const homeRoutes = require("./routes/home");
 const productRoutes = require("./routes/products");
@@ -25,6 +26,7 @@ if (!process.env.SESSION_SECRET) {
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 app.locals.formatPrice = formatPrice;   // every view can use formatPrice()
+app.locals.freeShippingFrom = T;        // shown in the bar at the top of every page
 
 // ----- middleware -----
 app.use(express.static(path.join(__dirname, "public")));   // css, images and Bootstrap

@@ -3,9 +3,11 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const Product = require("../models/Product");
-const { Q } = require("../config/personal");
+const { Q, T } = require("../config/personal");
 
 const router = express.Router();
+
+const SHIPPING = 200;   // Rs., free when the subtotal is T or more
 
 // find a product, or null when the id is invalid or does not exist
 async function findProduct(id) {
@@ -33,6 +35,33 @@ function limitMessage(product) {
   }
   return "Limit reached: you can have at most " + Q + " of " + product.name + " in your cart";
 }
+
+// GET /cart  ->  the cart page
+router.get("/", async function (req, res) {
+  const cart = req.session.cart || [];
+
+  // ONE query for all the products of the cart
+  const ids = cart.map(function (item) { return item.productId; });
+  const products = await Product.find({ _id: { $in: ids } });
+
+  // join every cart item with its product and calculate the line total
+  const items = cart.map(function (item) {
+    const product = products.find(function (p) { return p.id === item.productId; });
+    return { product: product, qty: item.qty, lineTotal: product.price * item.qty };
+  });
+
+  const subtotal = items.reduce(function (sum, item) { return sum + item.lineTotal; }, 0);
+  const shipping = subtotal >= T ? 0 : SHIPPING;
+
+  res.render("cart", {
+    title: "Your Cart | Scents n Stories",
+    items: items,
+    subtotal: subtotal,
+    shipping: shipping,
+    grandTotal: subtotal + shipping,
+    amountToFree: T - subtotal       // how much is missing for free shipping
+  });
+});
 
 // POST /cart/add/:id  ->  add a product (the product page also sends a quantity)
 router.post("/add/:id", async function (req, res) {
