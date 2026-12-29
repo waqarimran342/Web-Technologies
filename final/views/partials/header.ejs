@@ -54,3 +54,13 @@
 
     </div>
   </nav>
+
+  <!-- flash messages: shown once, on the next page -->
+  <% if (locals.flash) { %>
+    <% flash.success.forEach(function (message) { %>
+      <div class="alert alert-success text-center rounded-0 mb-0" role="alert"><%= message %></div>
+    <% }); %>
+    <% flash.error.forEach(function (message) { %>
+      <div class="alert alert-danger text-center rounded-0 mb-0" role="alert"><%= message %></div>
+    <% }); %>
+  <% } %>

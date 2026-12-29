@@ -27,7 +27,9 @@
               <p class="card-text fw-bold"><%= formatPrice(product.price) %></p>
             </div>
             <div class="card-footer bg-white border-0 pb-3">
-              <button class="btn btn-dark w-100">Add to Cart</button>
+              <form action="/cart/add/<%= product.id %>" method="POST">
+                <button type="submit" class="btn btn-dark w-100">Add to Cart</button>
+              </form>
             </div>
           </div>
         </div>

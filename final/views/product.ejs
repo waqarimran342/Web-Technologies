@@ -32,12 +32,15 @@
           </li>
         </ul>
 
-        <div class="mb-3">
-          <label for="quantity" class="form-label fw-bold">Quantity</label>
-          <input type="number" id="quantity" class="form-control quantity-input" value="1" min="1">
-        </div>
+        <!-- the limits (Q and stock) are checked on the server -->
+        <form action="/cart/add/<%= product.id %>" method="POST">
+          <div class="mb-3">
+            <label for="quantity" class="form-label fw-bold">Quantity</label>
+            <input type="number" id="quantity" name="quantity" class="form-control quantity-input" value="1" min="1" required>
+          </div>
 
-        <button class="btn btn-dark btn-lg w-100">Add to Cart</button>
+          <button type="submit" class="btn btn-dark btn-lg w-100">Add to Cart</button>
+        </form>
       </div>
 
     </div>
