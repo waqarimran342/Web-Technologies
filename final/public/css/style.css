@@ -65,6 +65,10 @@ body {
   border-radius: 6px;
 }
 
+.cart-qty {
+  width: 80px;
+}
+
 .free-shipping-note {
   border: 1px solid #c9a35c;   /* same gold as the announcement bar */
   border-radius: 6px;
