@@ -1,9 +1,10 @@
-// app.js: starts the Express server
+// app.js: connects to MongoDB and starts the Express server
 require("dotenv").config({ quiet: true });   // loads the variables of .env into process.env
 
 const path = require("path");
 const express = require("express");
 
+const connectDB = require("./config/db");
 const homeRoutes = require("./routes/home");
 const productRoutes = require("./routes/products");
 
@@ -21,10 +22,13 @@ app.use(express.static(path.join(__dirname, "public")));   // css, images and Bo
 app.use("/", homeRoutes);
 app.use("/products", productRoutes);
 
-app.listen(PORT, function (error) {
-  if (error) {
-    console.error("Could not start the server: " + error.message);
-    process.exit(1);
-  }
-  console.log("Server running at http://localhost:" + PORT);
+// connect to the database first, then start listening
+connectDB().then(function () {
+  app.listen(PORT, function (error) {
+    if (error) {
+      console.error("Could not start the server: " + error.message);
+      process.exit(1);
+    }
+    console.log("Server running at http://localhost:" + PORT);
+  });
 });
