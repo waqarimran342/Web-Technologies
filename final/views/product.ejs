@@ -1,0 +1,44 @@
+<%- include("partials/header") %>
+
+  <main class="container py-5">
+
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Oud Royale</li>
+      </ol>
+    </nav>
+
+    <div class="row g-5">
+
+      <div class="col-12 col-md-6">
+        <img src="/images/perfume1.jpg" class="img-fluid rounded product-main-img" alt="Oud Royale perfume bottle">
+      </div>
+
+      <div class="col-12 col-md-6">
+        <h1 class="h2">Oud Royale</h1>
+        <p class="fs-3 fw-bold">Rs. 3,000</p>
+
+        <p>
+          A rich and warm fragrance built around oud, with soft amber and a hint of
+          spice. Long-lasting and perfect for evenings and special occasions.
+        </p>
+
+        <ul>
+          <li>Size: 100 ml</li>
+          <li>Type: Eau de Parfum</li>
+          <li>Notes: Oud, Amber, Spice</li>
+        </ul>
+
+        <div class="mb-3">
+          <label for="quantity" class="form-label fw-bold">Quantity</label>
+          <input type="number" id="quantity" class="form-control quantity-input" value="1" min="1" max="10">
+        </div>
+
+        <button class="btn btn-dark btn-lg w-100">Add to Cart</button>
+      </div>
+
+    </div>
+  </main>
+
+<%- include("partials/footer") %>

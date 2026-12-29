@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+
+  <link href="/bootstrap/bootstrap.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="/images/cart-icon.png">
+</head>
+<body>
+
+  <div class="announcement text-center py-2">
+    Free delivery on orders above Rs. 5,000
+  </div>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+
+      <a class="navbar-brand fw-bold" href="/">Scents n Stories</a>
+
+      <a href="#" class="cart-link text-white text-decoration-none ms-auto me-3 d-lg-none">
+        &#128722; <span class="badge bg-light text-dark">0</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#mainMenu" aria-controls="mainMenu"
+              aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainMenu">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link<%= locals.page === "home" ? " active" : "" %>" href="/">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/#products">Men</a></li>
+          <li class="nav-item"><a class="nav-link" href="/#products">Women</a></li>
+          <li class="nav-item"><a class="nav-link" href="/#products">Unisex</a></li>
+          <li class="nav-item"><a class="nav-link" href="/#about">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+
+        <!-- Search box -->
+        <form class="d-flex me-lg-3" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search perfumes...">
+          <button class="btn btn-outline-light" type="submit">Search</button>
+        </form>
+
+        <a href="#" class="cart-link text-white text-decoration-none d-none d-lg-inline">
+          &#128722; <span class="badge bg-light text-dark">0</span>
+        </a>
+      </div>
+
+    </div>
+  </nav>

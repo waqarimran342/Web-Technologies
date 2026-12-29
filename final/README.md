@@ -1,30 +1,10 @@
-# Assignment 2 — Scents n Stories (Static, Responsive Pages)
+# Lab Final: Scents n Stories (Express and MongoDB)
 
-## Reference Site
-- **Name:** Scents n Stories
-- **URL:** https://scentsnstories.pk
-- **Screenshot:** ![Reference site screenshot](images/reference-screenshot.png)
+- **Name:** Waqar Imran
+- **Roll number:** FA24-BCS-112
+- **N** = 12 (last two digits of my roll number)
+- **P** = (12 mod 5) + 8 = 2 + 8 = **10** products in the database
+- **Q** = (12 mod 5) + 3 = 2 + 3 = **5** is the largest quantity of one product in a cart
+- **T** = 12 x 100 = **Rs. 1,200**, shipping is free from this amount
 
-## What I Built
-- `index.html` — homepage with announcement bar, navbar, hero banner, responsive grid of 8 product cards, "Why Choose Us" section and footer
-- `product.html` — product detail page with large image, name, price, description, quantity selector and "Add to Cart" button
-- `css/style.css` — my custom styles and media queries
-
-## Tools Used
-- HTML5, CSS3
-- **Bootstrap 5** (via CDN) — used for the navbar and the responsive grid (`row`, `col`, `row-cols-*`)
-- Flexbox/Grid come from Bootstrap's grid system and utility classes
-
-## Responsive Behaviour
-| Screen | Width | Product cards per row |
-|---|---|---|
-| Phone | ~375px | 1 (hamburger menu) |
-| Tablet | ~768px | 3 |
-| Desktop | 992px+ | 4 (full navbar) |
-
-## Notes
-- No JavaScript yet (except Bootstrap's own script for the hamburger menu).
-- "Add to Cart" buttons and the cart icon do not work yet. They will be done in Assignment 3.
-
-## How to Run
-Open the folder in VS Code and use the Live Server extension on `index.html`.
+Work in progress. The full README is added with the submission commit.
