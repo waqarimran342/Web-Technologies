@@ -22,7 +22,7 @@
       <a class="navbar-brand fw-bold" href="/">Scents n Stories</a>
 
       <a href="/cart" class="cart-link text-white text-decoration-none ms-auto me-3 d-lg-none">
-        &#128722; <span class="badge bg-light text-dark">0</span>
+        &#128722; <span class="badge bg-light text-dark"><%= locals.cartCount || 0 %></span>
       </a>
 
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -48,7 +48,7 @@
         </form>
 
         <a href="/cart" class="cart-link text-white text-decoration-none d-none d-lg-inline">
-          &#128722; <span class="badge bg-light text-dark">0</span>
+          &#128722; <span class="badge bg-light text-dark"><%= locals.cartCount || 0 %></span>
         </a>
       </div>
 

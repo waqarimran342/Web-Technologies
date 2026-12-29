@@ -9,6 +9,8 @@ const flash = require("connect-flash");
 const connectDB = require("./config/db");
 const formatPrice = require("./utils/formatPrice");
 const { T } = require("./config/personal");
+const requestLogger = require("./middleware/requestLogger");
+const viewData = require("./middleware/viewData");
 const { notFound, errorHandler } = require("./middleware/errors");
 const homeRoutes = require("./routes/home");
 const productRoutes = require("./routes/products");
@@ -28,7 +30,8 @@ app.set("views", path.join(__dirname, "views"));
 app.locals.formatPrice = formatPrice;   // every view can use formatPrice()
 app.locals.freeShippingFrom = T;        // shown in the bar at the top of every page
 
-// ----- middleware -----
+// ----- middleware (they run in this order) -----
+app.use(requestLogger);                                    // first, so that every request is logged
 app.use(express.static(path.join(__dirname, "public")));   // css, images and Bootstrap
 app.use(express.urlencoded({ extended: false }));          // reads HTML form data into req.body
 
@@ -44,16 +47,7 @@ app.use(session({
   }
 }));
 app.use(flash());                       // adds req.flash()
-
-// give the flash messages to the header partial
-app.use(function (req, res, next) {
-  res.locals.flash = { success: [], error: [] };
-  if (req.method === "GET") {           // only GET requests show a page
-    res.locals.flash.success = req.flash("success");
-    res.locals.flash.error = req.flash("error");
-  }
-  next();
-});
+app.use(viewData);                      // cart count and flash messages for the header
 
 // ----- routes -----
 app.use("/", homeRoutes);
