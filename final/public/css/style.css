@@ -57,6 +57,13 @@ body {
   color: #c9a35c;
 }
 
+/* Error pages: the big 404 or 500 number, in my gold accent colour */
+.error-code {
+  color: #c9a35c;
+  font-size: 5rem;
+  line-height: 1.1;
+}
+
 /* ===== Media queries (my own responsive rules) ===== */
 
 /* Phones: up to 575px */

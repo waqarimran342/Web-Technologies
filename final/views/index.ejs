@@ -13,113 +13,28 @@
     <section id="products" class="container py-5">
       <h2 class="text-center mb-4">Best Sellers</h2>
 
+      <% if (products.length === 0) { %>
+        <p class="lead text-center">No products available</p>
+      <% } else { %>
       <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
 
+        <% products.forEach(function (product) { %>
         <div class="col">
           <div class="card h-100 product-card">
-            <a href="/products/1"><img src="/images/perfume1.jpg" class="card-img-top" alt="Oud Royale"></a>
+            <a href="/products/<%= product.id %>"><img src="<%= product.image %>" class="card-img-top" alt="<%= product.name %>"></a>
             <div class="card-body text-center">
-              <h5 class="card-title">Oud Royale</h5>
-              <p class="card-text fw-bold">Rs. 3,000</p>
+              <h5 class="card-title"><a href="/products/<%= product.id %>" class="text-dark text-decoration-none"><%= product.name %></a></h5>
+              <p class="card-text fw-bold"><%= formatPrice(product.price) %></p>
             </div>
             <div class="card-footer bg-white border-0 pb-3">
               <button class="btn btn-dark w-100">Add to Cart</button>
             </div>
           </div>
         </div>
-
-        <div class="col">
-          <div class="card h-100 product-card">
-            <a href="/products/1"><img src="/images/perfume2.jpg" class="card-img-top" alt="Rose Whisper"></a>
-            <div class="card-body text-center">
-              <h5 class="card-title">Rose Whisper</h5>
-              <p class="card-text fw-bold">Rs. 3,500</p>
-            </div>
-            <div class="card-footer bg-white border-0 pb-3">
-              <button class="btn btn-dark w-100">Add to Cart</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="col">
-          <div class="card h-100 product-card">
-            <a href="/products/1"><img src="/images/perfume3.jpg" class="card-img-top" alt="Midnight Musk"></a>
-            <div class="card-body text-center">
-              <h5 class="card-title">Midnight Musk</h5>
-              <p class="card-text fw-bold">Rs. 4,000</p>
-            </div>
-            <div class="card-footer bg-white border-0 pb-3">
-              <button class="btn btn-dark w-100">Add to Cart</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="col">
-          <div class="card h-100 product-card">
-            <a href="/products/1"><img src="/images/perfume4.jpg" class="card-img-top" alt="Amber Dreams"></a>
-            <div class="card-body text-center">
-              <h5 class="card-title">Amber Dreams</h5>
-              <p class="card-text fw-bold">Rs. 2,800</p>
-            </div>
-            <div class="card-footer bg-white border-0 pb-3">
-              <button class="btn btn-dark w-100">Add to Cart</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="col">
-          <div class="card h-100 product-card">
-            <a href="/products/1"><img src="/images/perfume5.jpg" class="card-img-top" alt="Velvet Jasmine"></a>
-            <div class="card-body text-center">
-              <h5 class="card-title">Velvet Jasmine</h5>
-              <p class="card-text fw-bold">Rs. 3,200</p>
-            </div>
-            <div class="card-footer bg-white border-0 pb-3">
-              <button class="btn btn-dark w-100">Add to Cart</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="col">
-          <div class="card h-100 product-card">
-            <a href="/products/1"><img src="/images/perfume6.jpg" class="card-img-top" alt="Ocean Breeze"></a>
-            <div class="card-body text-center">
-              <h5 class="card-title">Ocean Breeze</h5>
-              <p class="card-text fw-bold">Rs. 2,500</p>
-            </div>
-            <div class="card-footer bg-white border-0 pb-3">
-              <button class="btn btn-dark w-100">Add to Cart</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="col">
-          <div class="card h-100 product-card">
-            <a href="/products/1"><img src="/images/perfume7.jpg" class="card-img-top" alt="Sandal Nights"></a>
-            <div class="card-body text-center">
-              <h5 class="card-title">Sandal Nights</h5>
-              <p class="card-text fw-bold">Rs. 3,800</p>
-            </div>
-            <div class="card-footer bg-white border-0 pb-3">
-              <button class="btn btn-dark w-100">Add to Cart</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="col">
-          <div class="card h-100 product-card">
-            <a href="/products/1"><img src="/images/perfume8.jpg" class="card-img-top" alt="Citrus Bloom"></a>
-            <div class="card-body text-center">
-              <h5 class="card-title">Citrus Bloom</h5>
-              <p class="card-text fw-bold">Rs. 2,900</p>
-            </div>
-            <div class="card-footer bg-white border-0 pb-3">
-              <button class="btn btn-dark w-100">Add to Cart</button>
-            </div>
-          </div>
-        </div>
+        <% }); %>
 
       </div>
+      <% } %>
     </section>
 
     <section id="about" class="bg-light py-5">

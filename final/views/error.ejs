@@ -1,0 +1,11 @@
+<%- include("partials/header") %>
+
+  <!-- used for "Product not found", "Page not found" and the 500 page -->
+  <main class="container py-5 text-center">
+    <p class="error-code fw-bold mb-0"><%= status %></p>
+    <h1 class="h2 mb-3"><%= heading %></h1>
+    <p class="lead"><%= message %></p>
+    <a href="/#products" class="btn btn-dark btn-lg">Back to Shop</a>
+  </main>
+
+<%- include("partials/footer") %>
